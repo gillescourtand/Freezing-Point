@@ -35,23 +35,67 @@ videos for test and sleap model for pose estimation can be download on HuggingFa
 To cite the software, please use DOI [![https://doi.org/10.5281/zenodo.17022402](https://zenodo.org/badge/DOI/10.5281/zenodo.17022402.svg)](https://doi.org/10.5281/zenodo.17022402) </br>
 
 ## How to INSTALL
-<p>
-- install miniconda : https://www.anaconda.com/docs/getting-started/miniconda/main </br>
-- download freezing_env.yml </br>
-- open an anaconda prompt </br>
-- goto the place where you download the yml file: cd Downloads </br>
-- enter the command: conda env create -f freezing_env. yml </br>
-- install git: https://git-scm.com/ </br>
-- launch git gui </br>
-- click on the menu "clone existing directory" </br>
-- in your internet navigator go to https://github.com/gillescourtand/Freezing-Point/tree/main/v1.0.2 </br>
-- copy path: on the project page: <> Code/clone using the web url (or dowload zip file) </br>
-- paste into "source location" in git gui </br>
-- indicate where you want to create this folder </br>
-- click on "clone" </br>
+### Installation from GitHub
 
-In anaconda prompt: </br>
-- go to the folder you just created: cd: path/to/project_folder </br>
-- launch: python FreezingPoint_1_0_2.py </br>
-</p>
+Requires **Python 3.10 to 3.13** and **git**. The application is run from the cloned folder
+(it reads its images / qss / gif from `Imagys_blue/` relative to the working directory).
+
+- Expected repository layout
+
+```
+FreezingPoint/
+├─ FreezingPoint_1_0_3.py              <- entry point
+├─ process_freezing_1_0_3.py
+├─ frame_diff_preload_or_multi_1_0_2a.py
+├─ nodes_tracks_analysis_1_0_3a.py
+├─ modules/
+│  ├─ __init__.py                      <- empty file, needed
+│  ├─ video_player_7.py
+│  └─ process_manual_scoring_1_0_0.py
+├─ Imagys_blue/                        <- assets: qsshelper.py, Imagys-blue.qss, images, iced_mouse_progress.gif
+│  └─ __init__.py                      <- empty file, needed
+├─ requirements.txt
+└─ requirements-build.txt              <- optional (standalone executable)
+```
+
+1. Get the code
+
+```bash
+git clone https://github.com/<your-account>/<your-repo>.git FreezingPoint
+cd FreezingPoint
+```
+
+2. Create an isolated environment and install
+
+Windows (PowerShell):
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Linux / macOS:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+3. Run (from the repository folder)
+
+```bash
+python FreezingPoint_1_0_3.py
+```
+
+The Process panel can also be started alone: `python process_freezing_1_0_3.py`.
+The video player alone: `python modules/video_player_7.py` (run it from the repository root).
+
+### Update later
+
+```bash
+git pull
+pip install -r requirements.txt --upgrade
+```
 
